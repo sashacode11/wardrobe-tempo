@@ -401,13 +401,20 @@ const ClothingItem = ({
         <DialogContent className="h-[100vh] max-h-[100vh] overflow-y-auto overflow-x-hidden mx-auto p-0 [&>button]:hidden bg-card">
           <div className="relative">
             <div
-              className="relative w-full h-65 cursor-pointer"
+              className="relative w-full h-30 "
               onClick={() => setShowFullScreen(true)}
             >
-              <img src={image} alt={name} />
+              <img
+                src={image}
+                alt={name}
+                className="w-full h-full object-cover cursor-pointer"
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-              <DialogPrimitive.Close className="absolute top-4 right-4 w-8 h-8 bg-black/20 dark:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white dark:text-black hover:bg-black/30 dark:hover:bg-white/30 transition-colors">
+              <DialogPrimitive.Close
+                className="absolute top-4 right-4 w-8 h-8 bg-black/20 dark:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white dark:text-black hover:bg-black/30 dark:hover:bg-white/30 transition-colors"
+                onClick={e => e.stopPropagation()}
+              >
                 <X className="h-4 w-4" />
               </DialogPrimitive.Close>
             </div>
