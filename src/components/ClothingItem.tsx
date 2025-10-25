@@ -398,10 +398,10 @@ const ClothingItem = ({
 
       {/* Item Details Dialog */}
       <Dialog open={showDetails} onOpenChange={setShowDetails}>
-        <DialogContent className="h-[100vh] max-h-[100vh] overflow-y-auto overflow-x-hidden mx-auto p-0 [&>button]:hidden bg-card">
+        <DialogContent className="max-h-[100vh] overflow-y-auto overflow-x-hidden mx-auto p-0 [&>button]:hidden bg-card">
           <div className="relative">
             <div
-              className="relative w-full h-30 "
+              className="relative w-full h-56 "
               onClick={() => setShowFullScreen(true)}
             >
               <img
