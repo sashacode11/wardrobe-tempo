@@ -398,21 +398,11 @@ const ClothingItem = ({
 
       {/* Item Details Dialog */}
       <Dialog open={showDetails} onOpenChange={setShowDetails}>
-        <DialogContent className="w-full max-w-md max-h-[90vh] mx-auto p-0 overflow-hidden [&>button]:hidden bg-card">
+        <DialogContent className="h-[100vh] max-h-[100vh] overflow-y-auto overflow-x-hidden mx-auto p-0 [&>button]:hidden bg-card">
           <div className="relative">
-            <div className="relative w-full h-48 sm:h-64 overflow-hidden">
-              <img
-                src={image}
-                alt={name}
-                className="w-full h-full object-contain"
-              />
+            <div className="relative w-full h-65">
+              <img src={image} alt={name} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-
-              <div className="absolute bottom-4 left-4 right-4">
-                <h2 className="text-white text-xl font-bold drop-shadow-lg">
-                  {capitalizeFirst(name)}
-                </h2>
-              </div>
 
               <DialogPrimitive.Close className="absolute top-4 right-4 w-8 h-8 bg-black/20 dark:bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center text-white dark:text-black hover:bg-black/30 dark:hover:bg-white/30 transition-colors">
                 <X className="h-4 w-4" />
@@ -420,44 +410,46 @@ const ClothingItem = ({
             </div>
           </div>
 
-          <div className="overflow-y-auto max-h-[calc(90vh-200px)] p-6">
+          <div className="p-6 pb-1">
+            {/* ↑ Added pb-24 to create space for the buttons */}
             <div className="grid grid-cols-2 gap-4 mb-6">
               {detailFields.map(field => (
                 <DetailField key={field.id} field={field} />
               ))}
             </div>
 
-            <div className="space-y-4 mb-6">
+            <div className="space-y-4">
               {metaFields.map(field => (
                 <MetaField key={field.id} field={field} />
               ))}
             </div>
+          </div>
 
-            <div className="flex gap-3">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={handleEdit}
-                className="flex-1"
-              >
-                <Pencil className="h-4 w-4 mr-2" /> Edit
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setConfirmDelete(true)}
-                className="text-red-600 dark:text-red-400 border-red-200 dark:border-red-800 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-300 dark:hover:border-red-700"
-              >
-                <Trash2 className="h-4 w-4 mr-2" /> Delete
-              </Button>
-              <Button
-                onClick={handleAddToOutfit}
-                size="sm"
-                className="flex-1 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
-              >
-                <Plus className="h-4 w-4 mr-2" /> Add to Outfit
-              </Button>
-            </div>
+          <div className="sticky bottom-0 left-0 right-0 flex flex-row w-full justify-center gap-3 p-4 bg-gradient-to-t from-background via-background to-transparent">
+            {/* ↑ Changed from absolute to sticky, added padding and background */}
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleEdit}
+              className="flex-1 max-w-[120px]"
+            >
+              <Pencil className="h-4 w-4 mr-2" /> Edit
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setConfirmDelete(true)}
+              className="flex-1 max-w-[120px] text-red-600 dark:text-red-400 border-red-200 dark:border-red-800 hover:bg-red-50 dark:hover:bg-red-900/20 hover:border-red-300 dark:hover:border-red-700"
+            >
+              <Trash2 className="h-4 w-4 mr-2" /> Delete
+            </Button>
+            <Button
+              onClick={handleAddToOutfit}
+              size="sm"
+              className="flex-1 max-w-[150px] bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700"
+            >
+              <Plus className="h-4 w-4 mr-2" /> Add to Outfit
+            </Button>
           </div>
         </DialogContent>
       </Dialog>
