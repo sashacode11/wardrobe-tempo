@@ -47,7 +47,7 @@ const ClothingItem = ({
     null
   );
   const [showOutfitBuilder, setShowOutfitBuilder] = useState(false);
-
+  const [showFullScreen, setShowFullScreen] = useState(false);
   // Get the refresh function from context
   const { refreshOutfits } = useWardrobe();
 
@@ -400,7 +400,10 @@ const ClothingItem = ({
       <Dialog open={showDetails} onOpenChange={setShowDetails}>
         <DialogContent className="h-[100vh] max-h-[100vh] overflow-y-auto overflow-x-hidden mx-auto p-0 [&>button]:hidden bg-card">
           <div className="relative">
-            <div className="relative w-full h-65">
+            <div
+              className="relative w-full h-65 cursor-pointer"
+              onClick={() => setShowFullScreen(true)}
+            >
               <img src={image} alt={name} />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
@@ -450,6 +453,23 @@ const ClothingItem = ({
             >
               <Plus className="h-4 w-4 mr-2" /> Add to Outfit
             </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Full screen image */}
+      <Dialog open={showFullScreen} onOpenChange={setShowFullScreen}>
+        <DialogContent className="max-w-[100vw] max-h-[100vh] w-full h-full p-0 border-0 bg-black/95">
+          <div className="relative w-full h-full flex items-center justify-center">
+            <DialogPrimitive.Close className="absolute top-4 right-4 w-10 h-10 bg-white/10 backdrop-blur-sm rounded-full flex items-center justify-center text-white hover:bg-white/20 transition-colors z-10">
+              <X className="h-5 w-5" />
+            </DialogPrimitive.Close>
+
+            <img
+              src={image}
+              alt={name}
+              className="max-w-[95vw] max-h-[95vh] object-contain"
+            />
           </div>
         </DialogContent>
       </Dialog>
